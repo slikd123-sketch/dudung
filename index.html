@@ -622,7 +622,7 @@ ${rBox()}
 <p class="sub" style="margin-top:24px">정류장 도보 15분 이내, 300세대 이상 단지<br>가격은 59㎡ 중간값<br>정류장 위치 오차 약 100m<br>${rNote}</p></div>`}
 /* ---------- 동네: 하이닉스 셔틀과 직장 1(혜화) 기준 추천 ---------- */
 /* 셔틀 자료가 없을 때(새 앱에서 연동 코드를 넣기 전) 보이는 화면 */
-const busNo=()=>`<p style="margin-top:12px">연동 코드를 입력한 휴대폰에서만 표시</p><button class="btn" data-a="duo" style="max-width:320px">부부 연동</button>`;
+const busNo=()=>`<p style="margin-top:12px">연결 코드를 입력한 휴대폰에서만 표시</p><button class="btn" data-a="duo" style="max-width:320px">연결하기</button>`;
 function busIn(x){BS=x.b;BR=x.r;BD=x.d;HD=x.h;bz=hz0=null;HC={};ui.hv=BS.length?'two':'all'}
 const jos=(s,a,b)=>{const c=s.charCodeAt(s.length-1)-44032;return s+(c%28?a:b)},med=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1]};
 const w1=()=>{const n=get('app/places').w1;return n&&S.some(s=>s[0]===n)?n:'혜화'},hm=m=>m<60?m+'분':`${m/60|0}시간${m%60?` ${m%60}분`:''}`;
