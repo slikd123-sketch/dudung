@@ -259,7 +259,7 @@ const cmp=(f,rw)=>{const hx=c=>{const b=c.la&&c.ax<2&&bNear(c.la,c.lo)[0];return
  return`<div class="tw"><table class="cq"><thead><tr><td></td>${f.map(c=>`<th scope="col"><button data-c="${esc(c.s)}"><b>${esc((c.call||nm(c)).replace(/\(.*\)$/,''))}</b><small>${esc(c.r)} ${esc(c.d)}</small></button></th>`).join('')}</tr></thead><tbody>${B.map(br).join('')}${rw.filter(x=>!sk.includes(x[0])&&!(places()[0].k==='x'&&x[0].startsWith(places()[0].n))).map(([l,g])=>`<tr class="t"><th scope="row">${esc(l)}</th>${f.map(c=>`<td class="num">${esc(g(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:10px">초록은 가장 유리한 값</p>`};
 const V={
 home(){const s=mk['서울'],w=W_(s),d=w.at(-1)[0],t=ui.view,nx=new Date(d);nx.setDate(nx.getDate()+10);const sl=slow(mk['경기'].w);
- return`<div class="w">${swt('home')}<div class="hz0"><div><h1>${say()}</h1><p class="lead">${sl>1&&mk['경기'].r[0]>0?`경기 상승 폭 ${sl}주 연속 축소<br>`:''}${md(d)} 기준, 다음 발표 ${nx.getMonth()+1}.${nx.getDate()}</p></div>${w3()}</div>
+ return`<div class="w">${swt('home')}<div class="hz0"><div><h1>${say()}</h1><p class="lead">${sl>1&&mk['경기'].r[0]>0?`경기 상승 폭 ${sl}주 연속 축소<br>`:''}시세 ${md(d)} 기준, 다음 발표 ${nx.getMonth()+1}.${nx.getDate()}<br>실거래가·거래량 ${gotS()}</p></div>${w3()}</div>
 <section class="two h2x ${ui.rgo?'rgon':''}"><div>${pvs()}
 <div class="bar">${sgm('view',[['w','주간'],['m','월간'],['p','가격'],['v','거래량']],t,'표 종류')}${t==='p'||t==='v'?'':sgm('kind',[['w','매매'],['j','전세']],ui.kind,'매매 또는 전세')}</div>${board()}
 <p class="sub" style="margin-top:12px">${t==='v'?`매매 거래 수(건)${ui.pv==='경기'?'<br>경기 전체는 이 표의 10개 시 합계':''}<br>초록 전월 대비 증가, 회색 감소<br>색 없는 ${FL.vm.filter(y=>y>FL.ref).map(mon1).join('과 ')}은 신고 진행 중<br>전월 대비: ${bas1()}${bulk(ui.pv)&&'<br>'+bulk(ui.pv)}`:t==='p'?'59㎡ 실거래가 월별 중간값(억 원)<br>거래 5건 미만인 달은 제외':t==='m'?`전월 대비 변동률(%)<br>${+d.slice(5,7)}월은 ${+d.slice(8)}일까지 반영`:'전주 대비 변동률(%)'}<br>지역 이름 옆 숫자: 최근 6개월 59㎡ 중간값(억 원)${ui.pv==='경기'&&t!=='p'&&t!=='v'?'<br>* 집계를 시작한 2026년 2월 대비':''}<br>자료: 한국부동산원, 국토교통부</p></div>
@@ -429,6 +429,8 @@ const nvL=c=>`<p style="margin-top:28px"><a class="nvl" href="https://fin.land.n
 /* ---------- 거래량: FL.fin은 신고가 끝난 마지막 달, FL.ref는 견주는 달(FL.rd일까지, 0이면 한 달 전체)이에요 ---------- */
 const NF=()=>FL.vm.length-1-FL.vm.indexOf(FL.fin),mon1=y=>+y.slice(4)+'월',FM=()=>mon1(FL.ref),PM=()=>`${(+FL.ref.slice(4)+10)%12+1}월`,FR=()=>FM()+(FL.rd?` 1~${FL.rd}일`:''),PR=()=>PM()+(FL.rd?' 같은 기간':''),bas1=()=>FL.rd?`${FM()}과 ${PM()} 각 1~${FL.rd}일 계약 비교`:`${FM()}과 ${PM()} 비교`,pi=x=>x==null?'–':pct(Math.round(x)),cn=x=>Math.round(x).toLocaleString()+'건';
 const mv=(y,l=PM())=>y==null?'':Math.abs(y)<3?`${l}과 비슷`:`${l} 대비 ${Math.abs(Math.round(y))}% ${y>0?'증가':'감소'}`;
+/* 실거래를 받은 날. 화면 맨 위에 보여요 */
+const gotS=()=>`${md(FL.got)} 수집, 매일 갱신`;
 const nxS=a=>a.nx?`${mon1(a.nx[0])} 현재 ${cn(a.nx[3])}, 신고 진행 중`:'';
 const late=()=>FL.vm.slice(FL.vm.length-NF()).map(y=>+y.slice(4)+'월').join('과 ');
 /* 작은 막대: 지역 칸에 써요 */
@@ -463,7 +465,7 @@ const upT=(n,a,ps)=>{const i=ps?.[0]||0,L=['45% 미만','45~50%','50~55%','55~60
 /* 견주는 달의 전달이 그 전달보다 얼마나 변했나 */
 const pvC=n=>{const u=FL.up[n],j=u.findIndex(x=>x[0]===FL.ref);return j>1?pi(pc(u[j-1][3],u[j-2][3]||NaN)):null};
 V.deal=()=>{const P=ui.pv,n=ui.dr&&provOf(ui.dr)===P&&mk[ui.dr]?ui.dr:P,a=vol(n),s=P==='서울',W=P==='서울'?pin():[],op=MK.filter(o=>o.lv&&provOf(o.n)===P&&FL.up[o.n]&&!W.includes(o.n)).map(o=>o.n),o1=x=>`<option value="${esc(x)}" ${x===n?'selected':''}>${esc(x===P?x+' 전체':mk[x].lv===2?mk[x].p+' '+x:x)}</option>`,bx=(t,x,q)=>`<div><b>${t}</b><span class="n3 num">${x}</span><small>${q}</small></div>`,tc=topC(n),td=topD(n),h=n===P?hot():null,ps=phs(n),pt=OL.ph.t[ps?.[0]||0];
- return`<div class="w">${swt('deal')}<h1>${n} ${FM()} 거래량<br>${mv(a.y)}</h1><p class="lead">${bas1()}${a.nx?'<br>'+nxS(a):''}</p>
+ return`<div class="w">${swt('deal')}<h1>${n} ${FM()} 거래량<br>${mv(a.y)}</h1><p class="lead">${gotS()}<br>${bas1()}${a.nx?'<br>'+nxS(a):''}</p>
 <div class="hb drb">${pvs()}<label class="rq"><span>지역</span><select id="dr">${[P,...W,...op].map(o1).join('')}</select></label></div>
 <div class="vn">${bx(FR(),cn(a.c),`${PR()} ${cn(a.p)}`)}${bx('전월 대비',pi(a.y),a.run[1]>1?`${a.run[1]}개월 연속 ${a.run[0]>0?'증가':'감소'}`:`${PM()} ${pvC(n)}`)}${a.nx?bx(mon1(a.nx[0])+' 현재',cn(a.nx[3]),'신고 중'):''}${bx('이전보다 비싸게 팔린 거래',a.up==null?'–':a.up+'%',a.up==null?'거래가 적어 제외':`${mon1(a.ym)} ${a.n.toLocaleString()}건 중 ${a.hi.toLocaleString()}건`)}</div>${a.up==null?'':`<p class="sub" style="margin-top:12px">이전 거래: 같은 단지·같은 면적에서 바로 앞에 팔린 거래<br>이전 거래가 1년 넘었거나 가격이 같으면 비교에서 제외</p>`}
 <section class="g2c"><div><h2>거래량과 가격</h2>${vp(n,170)}<p class="sub" style="margin-top:8px">옅은 막대는 신고 진행 중인 ${late()}<br>신고 기한은 계약 후 30일, 거래 수가 더 늘어날 수 있음${bulk(n)&&'<br>'+bulk(n)}</p></div>
@@ -473,7 +475,7 @@ V.deal=()=>{const P=ui.pv,n=ui.dr&&provOf(ui.dr)===P&&mk[ui.dr]?ui.dr:P,a=vol(n)
 <section class="g2c"><div><h2>가격대별 거래</h2><p class="sub">${FR()} 기준</p>${shr(PBL,FL.bk[n][0])}</div><div><h2>면적별 거래</h2><p class="sub">전용면적 기준, 59㎡는 50~60㎡에 포함</p>${shr(ABL,FL.bk[n][1])}</div></section>
 <section class="g2c"><div><h2>거래가 많은 단지</h2><p class="sub">${FR()} 기준</p>${tc.length?`<table class="lt"><thead><tr><th>단지</th><th>59㎡</th><th>최근 1년</th><th>${FM()}</th></tr></thead><tbody class="num">${tc.map(o=>dcR(o,PM())).join('')}</tbody></table>${!ui.more['tc'+n]&&tc.length===8?`<button class="lk" data-a="more" data-x="tc${esc(n)}">더 보기</button>`:''}`:'<p>거래가 없습니다</p>'}</div>
 <div><h2>${mk[n].lv===0?'구·시별':'동별'} 거래량</h2><p class="sub">${FR()} 기준</p><ul class="ls td">${td.map(([k,x,p])=>`<li><span>${esc(k)}</span><i><b style="width:${(x/td[0][1]*100).toFixed(0)}%"></b></i><span class="num"><b>${x.toLocaleString()}건</b> <em>${PM()} ${p.toLocaleString()}건</em></span></li>`).join('')}</ul></div></section>
-<section><h2>지역별 거래량</h2>${dealT()}<p class="sub" style="margin-top:12px">거래량 ${FR()} 기준, 직거래 제외${s?'':'<br>경기 전체는 이 표의 10개 시 합계'}<br>전월 대비: ${PR()}과 비교<br>비싸게 팔린 비율: 같은 단지·면적의 이전 거래보다 높은 가격에 팔린 비율<br>자료: 국토교통부 실거래가(${md(FL.got)} 수집)</p></section>
+<section><h2>지역별 거래량</h2>${dealT()}<p class="sub" style="margin-top:12px">거래량 ${FR()} 기준, 직거래 제외${s?'':'<br>경기 전체는 이 표의 10개 시 합계'}<br>전월 대비: ${PR()}과 비교<br>비싸게 팔린 비율: 같은 단지·면적의 이전 거래보다 높은 가격에 팔린 비율<br>자료: 국토교통부 실거래가</p></section>
 ${h?`<section><div class="hb"><h2>거래가 늘어난 단지</h2>${W.length?sgm('dw',[['wish','희망 지역'],['all','서울']],ui.dw,'지역'):''}</div>${h.length?`<table class="lt ho2"><thead><tr><th>단지</th><th>59㎡</th><th>최근 1년</th><th>최근 3개월</th></tr></thead><tbody class="num">${h.map(o=>dcR(o,'이전')).join('')}</tbody></table>`:'<p>해당 단지가 없습니다</p>'}<p class="sub" style="margin-top:10px">${md(FL.w3[0])}~${md(FL.w3[1])} 거래, 이전 3개월과 비교</p></section>`:''}</div>`};
 const dcR=({x,q},l)=>`<tr><td><button data-c="${esc(x.s)}"><b>${esc(x.call||nm(x))}</b><small>${esc(x.r)} ${esc(x.d)}, ${x.y}년</small></button></td><td class="k">${p59(x)}</td><td>${spark(x.s)}</td><td><b>${q[0]}건</b><small class="sub" style="display:block;font-size:13px">${l} ${q[1]}건</small></td></tr>`;
 /* ---------- 주간 분석: outlook.py가 만든 OL. f[지역]=[[아래,위,하락 확률,지난주 확률](4주),(12주)], rec[지역]=[[아래,위,실제]…] ---------- */
