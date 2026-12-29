@@ -505,10 +505,10 @@ function histDraw(el,m0,v,S,mul){const W=el.clientWidth;if(!W)return;const id=el
 function histOn(el){const P=new Map(),id=el.id;let g=null,hd=0;const off=()=>{clearTimeout(hd);hd=0};const xy=e=>e.clientX-el.getBoundingClientRect().left,re=()=>el.isConnected&&el.h_.draw(),
  beg=()=>{const p=[...P.values()];g=p.length?{z:[...HZ[id]],x:p.length>1?(p[0]+p[1])/2:p[0],d:p.length>1?Math.max(24,Math.abs(p[0]-p[1])):0,mv:g?.mv||p.length>1}:null},
  zm=(z,x,f)=>{const n=z[1]-z[0],c=z[0]+x/el.h_.W*n,m=Math.max(Math.min(6,el.h_.N),Math.min(el.h_.N,n*f)),a=c-(c-z[0])*m/n;hzSet(id,a,a+m,el.h_.N);re()};
- el.onpointerdown=e=>{P.set(e.pointerId,xy(e));try{el.setPointerCapture(e.pointerId)}catch{}beg();off();if(e.pointerType==='mouse'||P.size>1)return;const x=xy(e),a=el.h_.at();if(a!=null&&Math.abs(a-x)<22)g.s=1;else hd=setTimeout(()=>{if(g&&!g.mv&&P.size===1&&el.isConnected){g.s=1;el.h_.show([...P.values()][0])}},180)};
+ el.onpointerdown=e=>{P.set(e.pointerId,xy(e));try{el.setPointerCapture(e.pointerId)}catch{}beg();off();if(e.pointerType==='mouse'||P.size>1)return;const x=xy(e),a=el.h_.at();if(a!=null&&Math.abs(a-x)<22)g.n=1;hd=setTimeout(()=>{if(g&&!g.mv&&P.size===1&&el.isConnected){g.s=1;el.h_.show([...P.values()][0])}},180)};
  el.onpointermove=e=>{const x=xy(e);if(!P.has(e.pointerId)){if(e.pointerType==='mouse')el.h_.show(x);return}P.set(e.pointerId,x);const p=[...P.values()];if(!g)return;
   if(p.length>1){off();const d=Math.max(24,Math.abs(p[0]-p[1])),c=(p[0]+p[1])/2,n=g.z[1]-g.z[0],s=(g.x-c)/el.h_.W*n;zm([g.z[0]+s,g.z[1]+s],c,g.d/d)}
-  else if(g.s)el.h_.show(x);
+  else if(g.s||g.n&&Math.abs(x-g.x)>7){off();g.s=1;el.h_.show(x)}
   else if(g.mv||Math.abs(x-g.x)>7){off();g.mv=1;const s=(g.x-x)/el.h_.W*(g.z[1]-g.z[0]);hzSet(id,g.z[0]+s,g.z[1]+s,el.h_.N);re()}};
  el.onpointerup=e=>{off();const t=g&&!g.mv,x=xy(e);P.delete(e.pointerId);if(P.size)beg();else g=null;if(t)el.h_.show(x)};
  el.onpointercancel=e=>{off();P.delete(e.pointerId);if(P.size)beg();else g=null};el.onpointerleave=e=>{if(e.pointerType==='mouse'&&!P.size)el.h_.hide()};
