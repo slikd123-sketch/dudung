@@ -512,7 +512,8 @@ function histOn(el){const P=new Map(),id=el.id;let g=null,hd=0;const off=()=>{cl
   else if(g.mv||Math.abs(x-g.x)>7){off();g.mv=1;const s=(g.x-x)/el.h_.W*(g.z[1]-g.z[0]);hzSet(id,g.z[0]+s,g.z[1]+s,el.h_.N);re()}};
  el.onpointerup=e=>{off();const t=g&&!g.mv,x=xy(e);P.delete(e.pointerId);if(P.size)beg();else g=null;if(t)el.h_.show(x)};
  el.onpointercancel=e=>{off();P.delete(e.pointerId);if(P.size)beg();else g=null};el.onpointerleave=e=>{if(e.pointerType==='mouse'&&!P.size)el.h_.hide()};
- for(const k of['touchstart','touchmove'])el.addEventListener(k,e=>{if((e.touches.length>1||k==='touchmove'&&g?.s)&&e.cancelable)e.preventDefault()},{passive:false});
+ let t0=null;/* 옆으로 움직이기 시작했을 때만 화면 스크롤을 잠가요 */
+ for(const k of['touchstart','touchmove'])el.addEventListener(k,e=>{const t=e.touches[0],m=e.touches.length>1;if(k==='touchstart'&&!m)t0=[t.clientX,t.clientY,0];else if(!m&&t0&&!t0[2]){const a=Math.abs(t.clientX-t0[0]),b=Math.abs(t.clientY-t0[1]);t0[2]=Math.max(a,b)<4?0:a>b?1:-1}if((m||k==='touchmove'&&g?.s&&t0?.[2]>0)&&e.cancelable)e.preventDefault()},{passive:false});
  el.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zm(HZ[id],xy(e),Math.exp(Math.max(-60,Math.min(60,e.deltaY))/150))},{passive:false})}
 /* 네이버 부동산 검색으로 지금 나온 매물 보기: 괄호 속 말은 빼야 찾아져요 */
 const nvL=c=>`<p style="margin-top:28px"><a class="nvl" href="https://fin.land.naver.com/search?q=${encodeURIComponent(`${c.d} ${nm(c).replace(/\([^()]*\)/g,'').replace(/아파트$/,'').trim()||nm(c)}`)}">네이버 부동산에서 매물 보기</a></p>`;
