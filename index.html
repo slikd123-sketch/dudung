@@ -850,7 +850,7 @@ A.high=()=>{if(!HG?.d?.length)return'<p style="margin-top:16px">신고가 자료
 <div class="bar flb">${sgm('hp',[['all','전체'],['서울','서울'],['경기','경기']],ui.hp||'all','지역')}</div>
 <p class="hgs"><b class="num">${f?md(f)+'~':''}${md(d)}</b> 공개된 거래 ${n.toLocaleString()}건 중 신고가 <b class="num">${h.length}건</b></p>
 ${gs.map(g=>{const k='hg'+d+g,a=G[g];return`<section class="nq hgq"><h2>${g} <span class="num">${a.length}건</span></h2>${a.slice(0,lim(k,5)).map(x=>{const c=bySeq[x[0]];return`<button class="row" data-c="${esc(x[0])}"><span><b>${esc(c.call||nm(c))}</b>${hhN(c)}<small>${esc(c.d)}, ${x[1]}㎡${x[3]?`, ${x[3]}층`:''}, ${Math.floor(x[4]/100)%100}.${x[4]%100} 계약</small><small>이전 최고 ${hgE(x[5])} (${hgY(x[6])})</small></span><span class="num"><span class="v">${hgE(x[2])}</span><small class="up">+${hgE(x[2]-x[5])}</small></span></button>`}).join('')}${more(k,5,a.length)}</section>`}).join('')||'<p style="margin-top:22px">이날 확인한 신고가가 없습니다</p>'}
-<p class="sub" style="margin-top:22px">같은 단지, 같은 면적의 2006년 이후 최고가를 넘은 거래<br>취소·직거래와 이전 거래 3건 미만 면적 제외<br>매일 10:30 수집, 주말 포함<br>수집하지 못한 날의 거래는 다음 수집일에 합산</p>`};
+<p class="sub" style="margin-top:22px">같은 단지, 같은 면적의 2006년 이후 최고가를 넘은 거래<br>취소·직거래와 이전 거래 3건 미만 면적 제외<br>매일 아침 7시 수집, 주말 포함<br>수집하지 못한 날의 거래는 다음 수집일에 합산</p>`};
 /* ---------- 이번 주 소식(brief.py): 호재 목록과 따로 쌓는 기록, 최근 12주. 한 주는 목요일부터 수요일까지 ---------- */
 let BF=null;
 const bfW=d=>{const t=new Date(d+'T00:00');t.setDate(t.getDate()-(t.getDay()+3)%7);return bfI(t)},bfI=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,bfE=a=>{const t=new Date(a+'T00:00');t.setDate(t.getDate()+6);return bfI(t)};
