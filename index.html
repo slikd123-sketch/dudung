@@ -309,7 +309,7 @@ home(){const s=mk['서울'],w=W_(s),d=w.at(-1)[0],t=ui.view,nx=new Date(d);nx.se
 <p class="sub" style="margin-top:12px">${t==='v'?`매매 거래 수(건)${ui.pv==='경기'?'<br>경기 전체는 이 표의 10개 시 합계':''}<br>초록 전월 대비 증가, 회색 감소<br>색 없는 ${FL.vm.filter(y=>y>FL.ref).map(mon1).join('과 ')}은 신고 진행 중<br>전월 대비: ${bas1()}${bulk(ui.pv)&&'<br>'+bulk(ui.pv)}`:t==='p'?'59㎡ 실거래가 월별 중간값(억 원)<br>거래 5건 미만인 달은 제외':t==='m'?`전월 대비 변동률(%)<br>${+d.slice(5,7)}월은 ${+d.slice(8)}일까지 반영`:'전주 대비 변동률(%)'}<br>지역 이름 옆 숫자: 최근 6개월 59㎡ 중간값(억 원)${ui.pv==='경기'&&t!=='p'&&t!=='v'?'<br>* 집계를 시작한 2026년 2월 대비':''}<br>자료: 한국부동산원, 국토교통부</p></div>
 <div class="side">${rgP()}<div class="hb" style="margin:24px 0 12px"><h2>지도로 보기</h2>${sgm('per',PER.map((p,i)=>[i,p[0]]),ui.per,'기간')}</div>${mapSvg()}<p class="lg" style="margin-top:12px">하락<i style="background:linear-gradient(90deg,var(--h79acee),var(--hf4f5f7),var(--hf0847e))"></i>상승</p></div></section>
 ${homeV()}
-<section class="g2c"><div><h2>칸으로 보기</h2>${tiles()}</div><div><h2>매매수급지수</h2><p class="sub">서울 ${SP['서울'].at(-1)[1]}, 경기 ${SP['경기'].at(-1)[1]}<br>100 초과는 매수자 우위, 100 미만은 매도자 우위</p>${chart({a:'서울과 경기 매매수급지수 2년',h:180,base:100,s:[{n:'서울',c:'var(--h22262e)',d:SP['서울']},{n:'경기',c:'var(--h3a9d83)',d:SP['경기']}]})}</div></section>
+<section class="g2c"><div><h2>칸으로 보기</h2>${tiles()}</div><div><h2>매매수급지수</h2><p class="sub">서울 ${SP['서울'].at(-1)[1]}, 경기 ${SP['경기'].at(-1)[1]}<br>100 초과는 사려는 사람, 100 미만은 팔려는 사람이 더 많음</p>${chart({a:'서울과 경기 매매수급지수 2년',h:180,base:100,s:[{n:'서울',c:'var(--h22262e)',d:SP['서울']},{n:'경기',c:'var(--h3a9d83)',d:SP['경기']}]})}</div></section>
 ${wishS()}
 <p style="margin-top:20px"><a href="#flow">주간 분석 보기</a></p></div>`},
 map(){if(ui.hv==='two')return hood();if(ui.hv==='bus')return rMap();calc();const p=places().map(x=>x.n+'역').join('·');
@@ -424,7 +424,7 @@ const pct=x=>x==null?'–':`${f1(x).replace(/\.0$/,'')}%`;
 const ymT=y=>`${y.slice(0,4)}년 ${+y.slice(4)}월`;
 /* 거래: FL.up[지역]=[[연월, 직전보다 비싸게 팔린 비율, 견준 거래 수, 거래 수]…], FL.fin 뒤의 달은 신고가 덜 끝났어요 */
 const vol=n=>{const u=FL.up[n];if(!u)return null;const j=u.findIndex(x=>x[0]===FL.ref);if(j<2)return null;const k=i=>u[i][3],[c,p,l]=FL.same[n]||[0,0,0],s=Math.sign(c-p);let r=s?1:0;for(let i=j-1;s&&i>0&&Math.sign(k(i)-k(i-1))===s;i--)r++;return{c,p,l,yy:l>=10?pc(c,l):null,y:p?pc(c,p):null,run:[s,r],nx:u.at(-1)[0]>FL.ref?u.at(-1):null,up:u.at(-2)[1],n:u.at(-2)[2],ym:u.at(-2)[0],hi:u.at(-2)[4]}};
-const SG={s_acc:['상승 폭 4주 연속 축소','하락 폭 4주 연속 축소'],s_sup:['매도자 우위','매수자 우위'],s_dsup:['매수 수요 감소','매수 수요 증가'],s_gn:['강남권 먼저 하락','강남권 먼저 상승'],s_nb:['이웃 지역 하락','이웃 지역 상승'],s_prov:['서울 전체 하락','서울 전체 상승'],s_jr:['전세가 하락','전세가 상승']};
+const SG={s_acc:['상승 폭 4주 연속 축소','하락 폭 4주 연속 축소'],s_sup:['팔려는 사람이 더 많음','사려는 사람이 더 많음'],s_dsup:['매수 수요 감소','매수 수요 증가'],s_gn:['강남권 먼저 하락','강남권 먼저 상승'],s_nb:['이웃 지역 하락','이웃 지역 상승'],s_prov:['서울 전체 하락','서울 전체 상승'],s_jr:['전세가 하락','전세가 상승']};
 const sgT=(k,d,p)=>SG[k][d>0?0:1].replace('서울',p);
 const hit=(d,n)=>Math.round(FL.lift[d>0?'up':'dn']['cnt'+Math.min(5,n)]),bas=d=>Math.round(FL.lift[d>0?'up':'dn'].base);
 /* 막대: 신고가 덜 끝난 달은 옅게 */
@@ -448,7 +448,7 @@ V.flow=()=>{const l=leaf(ui.pv),dnl=l.filter(o=>o.r[0]<0).sort((a,b)=>b.r[1]-a.r
  const hT=s&&fst.length&&dnl.length>fst.length?`${fst.join('·')}에서 시작한 하락, 서울 ${dnl.length}개 구로 확산`:dnl.length?`${ui.pv} ${l.length}곳 중 ${dnl.length}곳 하락`:`${ui.pv} 하락 지역 없음`;
  return`<div class="w">${swt('flow')}<h1>${olH()}</h1><p class="lead">${olL()}</p>
 ${olA()}
-<section><h2>지난 1년 예상 범위 채점</h2><p class="sub">최근 1년, ${OH[ui.oh]}주 전에 예상한 범위와 실제 변동률</p>${olC()}${olM()}</section>
+<section><h2>지난 1년 예상 범위 채점</h2>${olC()}${olM()}</section>
 <section><h2>${hT}</h2><p class="sub">${s?`나머지 중 ${upn}개 구는 상승<br>`:''}하락 기간이 긴 순</p><div style="margin-top:14px">${sgm('span',RG,ui.span,'기간')}</div>${strips()}<p class="lg" style="margin-top:12px">하락<i style="background:linear-gradient(90deg,var(--h79acee),var(--hf4f5f7),var(--hf0847e))"></i>상승</p>
 <p class="sub" style="margin-top:8px">한 칸은 ${ui.span==='y'?'1주':'1개월'}${s?'':'<br>화성시 구는 2026년 2월부터 집계'}</p></section>
 <section><h2>장기 추이</h2><p class="sub">2012년 5월 대비 매매가 변동률</p>${chart({a:'서울과 경기 매매가격 변화 2012년부터',u:'%',base:0,h:260,s:['서울','경기'].map((n,i)=>({n,c:['var(--h22262e)','var(--h3a9d83)'][i],d:mk[n].m.map(x=>[x[0],Math.round((x[1]/mk[n].m[0][1]-1)*1e3)/10])}))})}</section></div>`};
@@ -606,7 +606,7 @@ const by3=()=>{const g=[[],[],[]];for(const o of leaf(ui.pv)){const k=dr3(o.n);i
 function olP(){const T=OL.ph.t.map(x=>x[0]),g=by3();return`<section class="pcs"><h2>한 달간 내린 지역, ${T[2]}%는 석 달 뒤 더 낮은 가격</h2><p class="sub">2012년 이후 서울·경기 기록에서 석 달 뒤 가격이 더 낮아진 비율</p><div class="gr">${[[2,'최근 한 달 하락'],[1,'최근 한 달 보합'],[0,'최근 한 달 상승']].map(([k,t])=>pcR(t,T[k],g[k])).join('')}</div></section>`}
 /* 방향이 바뀔 조짐: 평소보다 5%p 넘게 높은 곳만 */
 function olT(){const o={1:{},'-1':{}},no=[];for(const x of sigL()){if(!x.d)continue;if(sgLn(x.n)===-x.d)(o[x.d][hit(x.d,x.k.length)]??=[]).push(x.n);else no.push(x.n)}
- const N=d=>Object.values(o[d]).flat().length,hd=[[1,'하락으로'],[-1,'상승으로']].filter(x=>N(x[0])).map(([d,t])=>`${t} 바뀔 조짐 ${N(d)}곳`),c=d=>{const e=Object.entries(o[d]).sort((a,b)=>b[0]-a[0]),s=e.flatMap(x=>x[1]),w=Object.keys(SG).map(k=>[sgT(k,d,ui.pv),s.filter(n=>FL.sig[n][1].includes(k)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([t,n])=>[t,`${n}곳`]);return`<div><h3>${d>0?'지금 상승 중, 하락 조짐':'지금 하락 중, 상승 조짐'} ${s.length}곳</h3>${e.length?`<h4>근거</h4><div class="sgw">${dl(w)}</div><h4>실제로 ${d>0?'하락':'상승'}으로 바뀐 비율</h4><p class="sub">과거 조짐 수가 같았을 때 12주 안 기준, 세로선은 평소 ${bas(d)}%</p><div class="gr">${e.map(([p,l])=>pcR('',+p,l,bas(d))).join('')}</div>`:'<p class="sub">해당 지역 없음</p>'}</div>`};
+ const N=d=>Object.values(o[d]).flat().length,hd=[[1,'하락으로'],[-1,'상승으로']].filter(x=>N(x[0])).map(([d,t])=>`${t} 바뀔 조짐 ${N(d)}곳`),c=d=>{const e=Object.entries(o[d]).sort((a,b)=>b[0]-a[0]),s=e.flatMap(x=>x[1]),w=Object.keys(SG).map(k=>[sgT(k,d,ui.pv),s.filter(n=>FL.sig[n][1].includes(k)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([t,n])=>[t,`${n}곳`]);return`<div><h3>${d>0?'지금 상승 중':'지금 하락 중'}${s.length?` ${s.length}곳`:''}</h3>${e.length?`<h4>근거</h4><div class="sgw">${dl(w)}</div><h4>과거에 ${d>0?'하락':'상승'}으로 바뀐 비율</h4><p class="sub">조짐 수가 같았을 때 12주 안 기준, 세로선은 평소 ${bas(d)}%</p><div class="gr">${e.map(([p,l])=>pcR('',+p,l,bas(d))).join('')}</div>`:'<p class="sub">해당 지역 없음</p>'}</div>`};
  return`<section class="sgs"><h2>${hd.length?hd.map(x=>`<k-s>${x}</k-s>`).join(''):'방향이 바뀔 조짐 없음'}</h2><div class="g2c">${c(1)}${c(-1)}</div>${no.length?`<details class="om" ${ui.po?.sg?'open':''} data-p="sg"><summary class="lk">조짐 없는 ${no.length}곳</summary><div class="in">${rgB(no)}</div></details>`:''}</section>`}
 /* 지난 예측 결과 */
 const orN=()=>ui.or&&OL.rec[ui.or]&&provOf(ui.or)===ui.pv?ui.or:ui.pv;
